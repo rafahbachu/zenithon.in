@@ -132,23 +132,24 @@
   .hero-stats span{font-size:12.5px; color:#8890A6;}
 
   /* animated orbit signature */
-  .orbit-wrap{position:relative; height:480px; width:480px; max-width:100%; margin:0 auto;}
+  .orbit-wrap{position:relative; width:100%; max-width:480px; aspect-ratio:1/1; margin:0 auto;}
   .orbit-ring{
     position:absolute; top:50%; left:50%; border:1px solid var(--line);
     border-radius:50%; transform:translate(-50%,-50%);
     animation:spin linear infinite;
   }
-  .orbit-ring.r1{width:460px;height:460px; animation-duration:34s;}
-  .orbit-ring.r2{width:340px;height:340px; animation-duration:24s; animation-direction:reverse;}
-  .orbit-ring.r3{width:220px;height:220px; animation-duration:16s;}
+  .orbit-ring.r1{width:95.8%;height:95.8%; animation-duration:34s;}
+  .orbit-ring.r2{width:70.8%;height:70.8%; animation-duration:24s; animation-direction:reverse;}
+  .orbit-ring.r3{width:45.8%;height:45.8%; animation-duration:16s;}
   @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
   .orbit-core{
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:120px;height:120px;border-radius:50%;
+    width:25%;height:25%;min-width:74px;min-height:74px;border-radius:50%;
     background:radial-gradient(circle at 30% 30%, #4C6BFF, #223 70%);
     box-shadow:0 0 70px rgba(59,91,255,0.55);
     display:flex;align-items:center;justify-content:center;
-    font-family:'Space Grotesk',sans-serif; font-weight:700; color:#fff; font-size:14px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; color:#fff; font-size:clamp(10px,2.6vw,14px);
+    text-align:center; padding:6px;
     animation:coreFloat 5s ease-in-out infinite;
   }
   @keyframes coreFloat{
@@ -162,9 +163,12 @@
     font-size:11px; font-weight:600; color:#DADEEC; text-align:center;
     box-shadow:0 8px 24px rgba(0,0,0,0.35);
   }
-  .n1{top:50%; left:50%; margin:-250px 0 0 -27px;}
-  .n2{top:50%; left:50%; margin:130px 0 0 165px;}
-  .n3{top:50%; left:50%; margin:130px 0 0 -195px;}
+  .n1{top:50%; left:50%; margin:-52.1% 0 0 -5.6%;}
+  .n2{top:50%; left:50%; margin:27.1% 0 0 34.4%;}
+  .n3{top:50%; left:50%; margin:27.1% 0 0 -40.6%;}
+  @media(max-width:480px){
+    .orbit-node{width:44px;height:44px;font-size:9.5px;}
+  }
 
   /* ---------- MARQUEE ---------- */
   .marquee-section{background:var(--paper); padding:34px 0; border-bottom:1px solid var(--line-dark);}
@@ -330,8 +334,8 @@
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:980px){
     .hero .container{grid-template-columns:1fr;}
-    .orbit-wrap{height:340px;}
-    .about,.services-grid,.process-grid,.portfolio-grid{grid-template-columns:repeat(2,1fr);}
+    .orbit-wrap{max-width:380px;}
+    .services-grid,.process-grid,.portfolio-grid{grid-template-columns:repeat(2,1fr);}
     .why-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:170px;}
     .why-big{grid-column:span 2; grid-row:span 1;}
     .footer-grid{grid-template-columns:1fr 1fr;}
@@ -371,11 +375,34 @@
     .burger.active{background:var(--cobalt);}
     .burger.active span{background:#fff !important;}
     .hero-stats{flex-wrap:wrap; gap:24px;}
-    .services-grid,.process-grid,.portfolio-grid,.footer-grid{grid-template-columns:1fr;}
+    .about,.services-grid,.process-grid,.portfolio-grid,.footer-grid{grid-template-columns:1fr;}
+    .about{gap:36px;}
+    .about-img{max-width:420px; margin:0 auto;}
     .why-grid{grid-template-columns:1fr; grid-auto-rows:auto;}
     .why-big,.why-wide{grid-column:span 1;}
     section{padding:80px 0;}
     .process,.cta,.why-panel,.testi-panel{margin:0 14px; padding:60px 6%;}
+    .orbit-wrap{max-width:300px;}
+    .hero{padding:120px 0 60px;}
+  }
+
+  /* ---------- SMALL PHONES ---------- */
+  @media(max-width:480px){
+    .container{padding:0 18px;}
+    section{padding:64px 0;}
+    .hero{padding:110px 0 50px;}
+    .hero-cta{flex-direction:column; align-items:stretch;}
+    .hero-cta .btn{justify-content:center;}
+    .hero-stats{gap:18px;}
+    .hero-stats strong{font-size:24px;}
+    .orbit-wrap{max-width:250px; margin-top:20px;}
+    .about-badge{padding:12px 16px;}
+    .about-badge strong{font-size:22px;}
+    .service-card{padding:32px 22px;}
+    .process,.cta,.why-panel,.testi-panel{margin:0 10px; padding:50px 6%;}
+    .footer-grid{gap:32px;}
+    .footer-bottom{flex-direction:column; align-items:flex-start;}
+    .testi-person{flex-direction:column; gap:8px;}
   }
 </style>
 </head>
