@@ -209,6 +209,7 @@ body:not(.past) .chat{opacity:0;visibility:hidden;transform:translateY(8px)}
 .sticky{position:static}
 .stats div{padding:20px 0}}
 @media(max-width:560px){body{font-size:16px}.btn{padding:15px 22px}.cta-row .btn{flex:1 1 100%}.st5 button{padding:10px 11px;font-size:12px}.faq details p{padding-right:0}.chat{padding:12px 16px}footer .g{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px) and (orientation:landscape){.c{padding-top:84px}.c h1,.c h2{font-size:clamp(30px,5vw,44px)}.c p{margin-top:8px;font-size:15px}.scroll{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01ms!important;animation:none!important}.bar::after{transform:scaleX(1)}.stairs .bar::before,.stairs .step::before{background:var(--peach);border-color:var(--peach)}}
 /* section identities: each band gets its own background, one shared palette */
 .z{position:relative;overflow:clip;padding:calc(var(--sec)*.92) 0}
@@ -409,7 +410,7 @@ const PANORAMA_HD='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAg
 function gpuMax(){try{const g=document.createElement('canvas').getContext('webgl');return g?g.getParameter(g.MAX_TEXTURE_SIZE):0}catch(e){return 0}}
 const PANO_SRC=innerWidth>=1024&&gpuMax()>=8192?PANORAMA_HD:PANORAMA_360;
 let V;
-function HF(){const a=innerWidth/innerHeight;let d=2*Math.atan(a*Math.tan(45*Math.PI/180))*180/Math.PI;if(a<1)d=Math.max(d,76);return Math.min(125,Math.round(d))}
+function HF(){const a=innerWidth/innerHeight;let d=2*Math.atan(a*Math.tan(45*Math.PI/180))*180/Math.PI;if(a<1)d=Math.max(d,68);return Math.min(125,Math.round(d))}
 const YK=[-139,-66,6,82,151,221];
 function YAW(p){p=cl(p);const i=Math.min(4,Math.floor(p/.2)),t=(p-i*.2)/.2,e=t*t*(3-2*t),y=YK[i]+(YK[i+1]-YK[i])*e;return(((y+180)%360)+360)%360-180}
 try{V=pannellum.viewer('pano360',{type:'equirectangular',panorama:PANO_SRC,autoLoad:true,showControls:false,mouseZoom:false,draggable:false,keyboardZoom:false,doubleClickZoom:false,compass:false,haov:360,vaov:180,minPitch:-42,maxPitch:40,hfov:HF(),minHfov:30,maxHfov:130,pitch:-14,yaw:YAW(0)})}catch(e){}
