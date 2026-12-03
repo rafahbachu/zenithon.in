@@ -55,10 +55,10 @@ img{max-width:100%;display:block}
 .film{position:relative;height:500vh;background:var(--ink)}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;background:var(--ink)}
 .pano360{position:absolute;inset:0;pointer-events:none}
-.stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(11,16,51,.62),rgba(11,16,51,0) 36%,rgba(11,16,51,0) 68%,rgba(11,16,51,.55)),linear-gradient(90deg,rgba(11,16,51,.5),rgba(11,16,51,0) 62%)}
+.stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(11,16,51,.86),rgba(11,16,51,.62) 24%,rgba(11,16,51,0) 54%,rgba(11,16,51,0) 66%,rgba(11,16,51,.6)),linear-gradient(90deg,rgba(11,16,51,.6),rgba(11,16,51,0) 62%)}
 .c{position:absolute;inset:0 0 auto;z-index:3;padding-top:clamp(112px,17vh,172px);opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
-.c h1,.c h2{max-width:11em;font-size:clamp(38px,5.8vw,78px);line-height:1.02;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 28px rgba(11,16,51,.45)}
-.c p{max-width:28em;margin-top:16px;font-size:clamp(17px,1.7vw,21px);color:#eef0ff;text-shadow:0 1px 18px rgba(11,16,51,.5)}
+.c h1,.c h2{max-width:11em;font-size:clamp(38px,5.8vw,78px);line-height:1.02;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 22px rgba(11,16,51,.75),0 1px 3px rgba(11,16,51,.6)}
+.c p{max-width:28em;margin-top:16px;font-size:clamp(17px,1.7vw,21px);color:#fff;text-shadow:0 1px 14px rgba(11,16,51,.85),0 1px 2px rgba(11,16,51,.6)}
 .film[data-s="0"] .c0,.film[data-s="1"] .c1,.film[data-s="2"] .c2,.film[data-s="3"] .c3,.film[data-s="4"] .c4{opacity:1;transform:none}
 .st5{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;display:flex;gap:4px;padding:5px;max-width:calc(100% - 24px);overflow-x:auto;transform:translateX(-50%);background:rgba(11,16,51,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);border-radius:99px;scrollbar-width:none}
 .st5 button{font:600 13px/1 Figtree,sans-serif;color:#fff;background:none;border:0;padding:11px 16px;border-radius:99px;cursor:pointer;opacity:.8;white-space:nowrap;transition:background .3s,color .3s,opacity .3s}
@@ -210,6 +210,11 @@ body:not(.past) .chat{opacity:0;visibility:hidden;transform:translateY(8px)}
 .stats div{padding:20px 0}}
 @media(max-width:560px){body{font-size:16px}.btn{padding:15px 22px}.cta-row .btn{flex:1 1 100%}.st5 button{padding:10px 11px;font-size:12px}.faq details p{padding-right:0}.chat{padding:12px 16px}footer .g{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px) and (orientation:landscape){.c{padding-top:84px}.c h1,.c h2{font-size:clamp(30px,5vw,44px)}.c p{margin-top:8px;font-size:15px}.scroll{display:none}}
+@media(max-width:400px){.st5{gap:2px;padding:4px}.st5 button{padding:10px 8px;font-size:11.5px}}
+@media(max-width:560px){.st5{gap:2px;padding:4px;width:calc(100% - 20px);max-width:none;justify-content:space-between}.st5 button{flex:1 1 auto;padding:11px clamp(5px,1.9vw,10px);font-size:clamp(10.5px,3vw,12.5px);text-align:center}}
+.c h1,.c h2{text-shadow:0 2px 24px rgba(11,16,51,.75),0 1px 3px rgba(11,16,51,.5)}.c p{color:#fff;text-shadow:0 1px 14px rgba(11,16,51,.85),0 1px 2px rgba(11,16,51,.6)}
+@media(max-width:820px){.stage::before{background:linear-gradient(rgba(11,16,51,.9),rgba(11,16,51,.72) 26%,rgba(11,16,51,.3) 46%,rgba(11,16,51,0) 62%,rgba(11,16,51,0) 76%,rgba(11,16,51,.62))}}
+@media(min-width:821px){.stage::before{background:linear-gradient(rgba(11,16,51,.7),rgba(11,16,51,0) 40%,rgba(11,16,51,0) 68%,rgba(11,16,51,.55)),linear-gradient(90deg,rgba(11,16,51,.72),rgba(11,16,51,.25) 48%,rgba(11,16,51,0) 70%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01ms!important;animation:none!important}.bar::after{transform:scaleX(1)}.stairs .bar::before,.stairs .step::before{background:var(--peach);border-color:var(--peach)}}
 /* section identities: each band gets its own background, one shared palette */
 .z{position:relative;overflow:clip;padding:calc(var(--sec)*.92) 0}
@@ -410,14 +415,14 @@ const PANORAMA_HD='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAg
 function gpuMax(){try{const g=document.createElement('canvas').getContext('webgl');return g?g.getParameter(g.MAX_TEXTURE_SIZE):0}catch(e){return 0}}
 const PANO_SRC=innerWidth>=1024&&gpuMax()>=8192?PANORAMA_HD:PANORAMA_360;
 let V;
-function HF(){const a=innerWidth/innerHeight;let d=2*Math.atan(a*Math.tan(45*Math.PI/180))*180/Math.PI;if(a<1)d=Math.max(d,68);return Math.min(125,Math.round(d))}
-const YK=[-139,-66,6,82,151,221];
+function HF(){const a=innerWidth/innerHeight;let d=2*Math.atan(a*Math.tan(45*Math.PI/180))*180/Math.PI;if(a<1)d=Math.max(d,72);return Math.min(125,Math.round(d))}
+const YK=[-139,-66,6,82,158,221];
 function YAW(p){p=cl(p);const i=Math.min(4,Math.floor(p/.2)),t=(p-i*.2)/.2,e=t*t*(3-2*t),y=YK[i]+(YK[i+1]-YK[i])*e;return(((y+180)%360)+360)%360-180}
 try{V=pannellum.viewer('pano360',{type:'equirectangular',panorama:PANO_SRC,autoLoad:true,showControls:false,mouseZoom:false,draggable:false,keyboardZoom:false,doubleClickZoom:false,compass:false,haov:360,vaov:180,minPitch:-42,maxPitch:40,hfov:HF(),minHfov:30,maxHfov:130,pitch:-14,yaw:YAW(0)})}catch(e){}
 function setOn(el,on,val){on?el.setAttribute('aria-current',val):el.removeAttribute('aria-current')}
 function u(){const r=f.getBoundingClientRect(),p=cl(-r.top/Math.max(1,f.offsetHeight-innerHeight)),s=Math.floor(p/.2+.5)%5;
 f.dataset.s=s;hd.classList.toggle('solid',r.bottom<80);document.body.classList.toggle('past',r.bottom<80);document.getElementById('deg').textContent=Math.round(p*360)+'\u00b0';
-btns.forEach((b,i)=>setOn(b,i===s,'step'));if(V)V.setYaw(YAW(p),false)}
+btns.forEach((b,i)=>setOn(b,i===s,'step'));{const cb=btns[s],pb=cb&&cb.parentElement;if(pb&&pb.scrollWidth>pb.clientWidth+1)pb.scrollLeft=cb.offsetLeft-pb.clientWidth/2+cb.offsetWidth/2}if(V)V.setYaw(YAW(p),false)}
 addEventListener('scroll',u,{passive:true});
 addEventListener('resize',()=>{if(V)V.setHfov(HF(),false);u()});u();
 btns.forEach(b=>b.addEventListener('click',()=>scrollTo({top:f.offsetTop+(+b.dataset.p)*(f.offsetHeight-innerHeight),behavior:'smooth'})));
